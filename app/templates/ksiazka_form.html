@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h1 class="h4 mb-3">
+                    {{ ksiazka and "Edycja książki" or "Dodawanie książki" }}
+                </h1>
+
+                {% if blad %}
+                    <div class="alert alert-danger py-2">
+                        {{ blad }}
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Tytuł</label>
+                        <input type="text" name="tytul"
+                               class="form-control"
+                               value="{{ ksiazka.tytul if ksiazka else '' }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Autor</label>
+                        <input type="text" name="autor"
+                               class="form-control"
+                               value="{{ ksiazka.autor if ksiazka else '' }}"
+                               required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Rok wydania (opcjonalnie)</label>
+                        <input type="number" name="rok"
+                               class="form-control"
+                               value="{{ ksiazka.rok if ksiazka else '' }}">
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('lista_ksiazek') }}" class="btn btn-outline-secondary">
+                            Anuluj
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            Zapisz
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

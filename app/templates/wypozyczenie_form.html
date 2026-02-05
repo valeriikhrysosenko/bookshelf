@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-body">
+                <h1 class="h4 mb-3">Dodawanie wypożyczenia</h1>
+
+                {% if blad %}
+                    <div class="alert alert-danger py-2">
+                        {{ blad }}
+                    </div>
+                {% endif %}
+
+                <form method="post">
+                    <div class="mb-3">
+                        <label class="form-label">Użytkownik</label>
+                        <select name="uzytkownik_id" class="form-select" required>
+                            <option value="">-- wybierz użytkownika --</option>
+                            {% for u in uzytkownicy %}
+                                <option value="{{ u.id }}">{{ u.imie }} ({{ u.email }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Książka</label>
+                        <select name="ksiazka_id" class="form-select" required>
+                            <option value="">-- wybierz książkę --</option>
+                            {% for k in ksiazki %}
+                                <option value="{{ k.id }}">{{ k.tytul }} – {{ k.autor }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <a href="{{ url_for('lista_wypozyczen') }}" class="btn btn-outline-secondary">
+                            Anuluj
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            Zapisz wypożyczenie
+                        </button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

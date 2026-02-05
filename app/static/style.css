@@ -1,0 +1,23 @@
+body {
+    background-color: #f5f6fa;
+}
+
+/* Karty statystyk na stronie głównej */
+.stat-card {
+    border-radius: 0.75rem;
+}
+
+.stat-card .card-body {
+    padding: 1rem 1.25rem;
+}
+
+/* Tabele */
+table th,
+table td {
+    vertical-align: middle;
+}
+
+/* Mały odstęp nad footerem na mniejszych ekranach */
+main {
+    margin-bottom: 2rem;
+}

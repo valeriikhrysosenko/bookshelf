@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  web:
+    build: ./app
+    container_name: bookshelf-web
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://bookshelf_user:bookshelf_pass@db:5432/bookshelf_db
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    container_name: bookshelf-db
+    restart: always
+    environment:
+      POSTGRES_USER: bookshelf_user
+      POSTGRES_PASSWORD: bookshelf_pass
+      POSTGRES_DB: bookshelf_db
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  db_data:

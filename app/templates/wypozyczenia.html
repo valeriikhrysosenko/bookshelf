@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Wypożyczenia</h1>
+        <small class="text-muted">Rejestrowanie i zarządzanie wypożyczeniami książek.</small>
+    </div>
+    <a href="{{ url_for('dodaj_wypozyczenie') }}" class="btn btn-primary">
+        ➕ Dodaj wypożyczenie
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Użytkownik</th>
+                        <th scope="col">Książka</th>
+                        <th scope="col">Status</th>
+                        <th scope="col" class="text-end">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for w in wypozyczenia %}
+                    <tr>
+                        <td>{{ w.id }}</td>
+                        <td>{{ w.uzytkownik.imie }}</td>
+                        <td>{{ w.ksiazka.tytul }}</td>
+                        <td>
+                            {% if w.zwrocona %}
+                                <span class="badge bg-success">Zwrócona</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Wypożyczona</span>
+                            {% endif %}
+                        </td>
+                        <td class="text-end">
+                            {% if not w.zwrocona %}
+                                <form action="{{ url_for('zwroc_ksiazke', id=w.id) }}"
+                                      method="post"
+                                      class="d-inline">
+                                    <button type="submit"
+                                            class="btn btn-sm btn-outline-success">
+                                        Oznacz jako zwróconą
+                                    </button>
+                                </form>
+                            {% endif %}
+
+                            <form action="{{ url_for('usun_wypozyczenie', id=w.id) }}"
+                                  method="post"
+                                  class="d-inline">
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Usunąć wypożyczenie?');">
+                                    Usuń
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">
+                            Brak zarejestrowanych wypożyczeń.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

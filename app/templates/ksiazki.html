@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h4 mb-0">Książki</h1>
+        <small class="text-muted">Zarządzaj katalogiem książek.</small>
+    </div>
+    <a href="{{ url_for('dodaj_ksiazke') }}" class="btn btn-primary">
+        ➕ Dodaj książkę
+    </a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th scope="col">ID</th>
+                        <th scope="col">Tytuł</th>
+                        <th scope="col">Autor</th>
+                        <th scope="col">Rok</th>
+                        <th scope="col" class="text-end">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for k in ksiazki %}
+                    <tr>
+                        <td>{{ k.id }}</td>
+                        <td>{{ k.tytul }}</td>
+                        <td>{{ k.autor }}</td>
+                        <td>{{ k.rok or "—" }}</td>
+                        <td class="text-end">
+                            <a href="{{ url_for('edytuj_ksiazke', id=k.id) }}"
+                               class="btn btn-sm btn-outline-secondary">
+                                Edytuj
+                            </a>
+                            <form action="{{ url_for('usun_ksiazke', id=k.id) }}"
+                                  method="post"
+                                  class="d-inline">
+                                <button type="submit"
+                                        class="btn btn-sm btn-outline-danger"
+                                        onclick="return confirm('Usunąć książkę?');">
+                                    Usuń
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="text-center text-muted py-3">
+                            Brak książek w katalogu.
+                        </td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
